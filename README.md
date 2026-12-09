@@ -32,3 +32,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File BitcoinW
 
 - PowerShell 5.1 + WPF (XAML)
 - [API CoinGecko](https://www.coingecko.com/api/documentation)
+
+## Licence
+
+Distribué sous licence [MIT](LICENSE) : vous pouvez utiliser, copier, modifier et redistribuer ce code librement, à condition de conserver la mention de copyright et le texte de la licence. Le logiciel est fourni « tel quel », sans garantie.
