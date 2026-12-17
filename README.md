@@ -26,6 +26,7 @@ Petit widget de bureau qui affiche le **cours du Bitcoin** : prix, variation sur
 | Courbe des 24 dernières heures | ✅ | ✅ |
 | Plus haut et plus bas des 24 h au survol | ✅ | ✅ |
 | Premier plan, déplacement à la souris, position retenue | ✅ | ✅ |
+| Largeur réglable en tirant le bord droit, largeur retenue | ✅ | ✅ |
 | Opacité réglable | — | ✅ |
 | Démarrage automatique depuis le clic droit | — (raccourci dans `shell:startup`) | ✅ |
 
@@ -37,6 +38,7 @@ Petit widget de bureau qui affiche le **cours du Bitcoin** : prix, variation sur
 - Courbe des 24 dernières heures.
 - Toujours au premier plan, si vous le voulez. On le déplace à la souris, et sa position est retenue.
 - Clic droit : devise, premier plan, actualiser, réduire, quitter.
+- Largeur réglable : tirez le bord droit du widget avec la souris (le texte garde sa taille). La largeur est retenue.
 
 Les réglages sont enregistrés dans `%APPDATA%\BitcoinWidget\settings.json`.
 
