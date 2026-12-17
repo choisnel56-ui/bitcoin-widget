@@ -1,5 +1,6 @@
 ﻿# Widget de bureau : cours du Bitcoin (CoinGecko), toujours au premier plan, déplaçable.
 # Clic droit : devise, premier plan, actualiser, quitter.
+param([string]$Snapshot)   # -Snapshot fichier.png : capture du widget après 10 s puis fermeture (test)
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
@@ -148,5 +149,22 @@ $timer = New-Object Windows.Threading.DispatcherTimer
 $timer.Interval = [TimeSpan]::FromSeconds(60)
 $timer.Add_Tick({ $script:tick++; Update-Widget (($script:tick % 5 -eq 0) -or ($script:prices.Count -lt 2)) })
 $win.Add_ContentRendered({ Update-Widget $true; $timer.Start() })
+
+if ($Snapshot) {
+  $snap = New-Object Windows.Threading.DispatcherTimer
+  $snap.Interval = [TimeSpan]::FromSeconds(10)
+  $snap.Add_Tick({
+    $snap.Stop()
+    $root.Background = (New-Object Windows.Media.BrushConverter).ConvertFromString('#FF0C0A0B'); $win.UpdateLayout()   # fond opaque pour l'image (le widget est translucide)
+    $el = $win.Content
+    $bmp = New-Object Windows.Media.Imaging.RenderTargetBitmap ([int]($el.ActualWidth * 2)), ([int]($el.ActualHeight * 2)), 192, 192, ([Windows.Media.PixelFormats]::Pbgra32)
+    $bmp.Render($el)
+    $enc = New-Object Windows.Media.Imaging.PngBitmapEncoder
+    $enc.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($bmp))
+    $fs = [IO.File]::Create($Snapshot); $enc.Save($fs); $fs.Close()
+    $win.Close()
+  })
+  $snap.Start()
+}
 
 [void]$win.ShowDialog()
